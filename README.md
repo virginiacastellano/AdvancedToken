@@ -1,4 +1,4 @@
-# 🪙 AdvancedToken — ERC-20 con congelamiento, acuñación y quema
+# 💎 AdvancedToken — ERC-20 con congelamiento, acuñación y quema
 
 [![Foundry tests](https://github.com/virginiacastellano/AdvancedToken/actions/workflows/test.yml/badge.svg)](https://github.com/virginiacastellano/AdvancedToken/actions/workflows/test.yml)
 
