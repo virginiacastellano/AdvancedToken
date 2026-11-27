@@ -1,30 +1,31 @@
-# AdvancedToken — ERC-20 with freeze, mint & burn
+# 🪙 AdvancedToken — ERC-20 con congelamiento, acuñación y quema
 
 [![Foundry tests](https://github.com/virginiacastellano/AdvancedToken/actions/workflows/test.yml/badge.svg)](https://github.com/virginiacastellano/AdvancedToken/actions/workflows/test.yml)
 
-ERC-20 token built on **OpenZeppelin v5** with administrative controls, tested with **Foundry**.
+Token ERC-20 construido sobre **OpenZeppelin v5** con controles administrativos, y probado con **Foundry**.
 
-## Features
+## ✨ Funcionalidades
 
-| Function | Who | Description |
+| Función | Quién | Qué hace |
 |---|---|---|
-| `freezeAccount` / `unfreezeAccount` | owner | A frozen account can't send, receive, burn, or be spent via `transferFrom` |
-| `mint` | owner | Creates new tokens |
-| `burn` / `burnFrom` | holder | Destroys tokens (OpenZeppelin `ERC20Burnable`) |
-| `isFrozen` | anyone | Checks an account's status |
+| `freezeAccount` / `unfreezeAccount` | dueña del contrato | Una cuenta congelada no puede enviar, recibir, quemar ni ser usada con `transferFrom` |
+| `mint` | dueña del contrato | Crea tokens nuevos |
+| `burn` / `burnFrom` | titular | Destruye tokens (`ERC20Burnable` de OpenZeppelin) |
+| `isFrozen` | cualquiera | Consulta si una cuenta está congelada |
 
-## Design notes
+## 🧠 Decisiones de diseño
 
-- **Single enforcement point:** the freeze rule lives in the `_update` hook, which OpenZeppelin v5 routes every transfer, mint and burn through, so no path can bypass it.
-- **No SafeMath:** overflow checks are native since Solidity 0.8 (SafeMath was removed in OpenZeppelin v5).
-- **Custom errors** instead of revert strings: cheaper gas and machine-readable failures.
-- **Trust assumption:** the owner can mint without limit and freeze any account. That fits a permissioned/compliance token; for a public token, the next step would be a supply cap and moving ownership to a multisig or timelock.
+- **Un solo punto de control:** la regla de congelamiento vive en `_update`, la función por la que OpenZeppelin v5 pasa todas las transferencias, acuñaciones y quemas. Así ningún camino puede saltearla.
+- **Sin SafeMath:** desde Solidity 0.8 los desbordamientos se controlan de forma nativa (SafeMath se eliminó en OpenZeppelin v5).
+- **Errores personalizados** en lugar de mensajes de texto: cuestan menos gas y son fáciles de interpretar.
+- **Supuesto de confianza:** la dueña puede acuñar sin límite y congelar cualquier cuenta. Sirve para un token con permisos o de cumplimiento normativo; para un token público, el siguiente paso sería un tope de emisión y pasar la propiedad a una multifirma o a un timelock.
 
-## Tests
+## 🧪 Tests
 
-`test/AdvancedToken.t.sol` covers freezing (send, receive, `transferFrom`, burn), access control, mint, burn and fuzzed transfers.
+`test/AdvancedToken.t.sol` cubre el congelamiento (envío, recepción, `transferFrom` y quema), el control de acceso, la acuñación, la quema y transferencias con fuzzing.
 
 ```bash
-forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts
+git clone --recursive https://github.com/virginiacastellano/AdvancedToken.git
+cd AdvancedToken
 forge test -vv
 ```
